@@ -31,7 +31,7 @@
         "id": "line",
         "title": "Vegan Ipsum: Insert a line",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/generate.js", "sentences", "1"],
+        "args": ["${plugin:dir}/scripts/generate.bundle.js", "sentences", "1"],
         "in": "background",
         "output": "insert"
       },
@@ -39,7 +39,7 @@
         "id": "paragraph",
         "title": "Vegan Ipsum: Insert a paragraph",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/generate.js", "paragraphs", "1"],
+        "args": ["${plugin:dir}/scripts/generate.bundle.js", "paragraphs", "1"],
         "in": "background",
         "output": "insert"
       },
@@ -47,7 +47,7 @@
         "id": "multiple-paragraphs",
         "title": "Vegan Ipsum: Insert multiple paragraphs",
         "command": "node",
-        "args": ["${plugin:dir}/scripts/generate.js", "paragraphs", "${input:paragraphs}"],
+        "args": ["${plugin:dir}/scripts/generate.bundle.js", "paragraphs", "${input:paragraphs}"],
         "in": "background",
         "output": "insert"
       }
