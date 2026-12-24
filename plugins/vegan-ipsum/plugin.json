@@ -1,0 +1,56 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "vijayhardaha.vegan-ipsum",
+  "name": "Vegan Ipsum",
+  "description": "Generates and inserts vegan ipsum text",
+  "version": "1.0.0",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "permissions": [{ "kind": "process", "command": "node" }],
+  "requires": [
+    {
+      "program": "node",
+      "message": "Node.js 20 or later is required to generate vegan ipsum text.",
+      "url": "https://nodejs.org/"
+    }
+  ],
+  "contributes": {
+    "inputs": [
+      {
+        "key": "paragraphs",
+        "title": "How many paragraphs?",
+        "type": "choice",
+        "options": ["2", "3", "4", "5", "6", "7", "8", "9", "10"],
+        "default": "3"
+      }
+    ],
+    "commands": [
+      {
+        "id": "line",
+        "title": "Vegan Ipsum: Insert a line",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/generate.js", "sentences", "1"],
+        "in": "background",
+        "output": "insert"
+      },
+      {
+        "id": "paragraph",
+        "title": "Vegan Ipsum: Insert a paragraph",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/generate.js", "paragraphs", "1"],
+        "in": "background",
+        "output": "insert"
+      },
+      {
+        "id": "multiple-paragraphs",
+        "title": "Vegan Ipsum: Insert multiple paragraphs",
+        "command": "node",
+        "args": ["${plugin:dir}/scripts/generate.js", "paragraphs", "${input:paragraphs}"],
+        "in": "background",
+        "output": "insert"
+      }
+    ]
+  }
+}
