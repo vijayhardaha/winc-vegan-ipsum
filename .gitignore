@@ -129,9 +129,7 @@ vitest-results/
 # Editor & Ide Settings
 # ----------------------------------------------------------------------
 # These are developer-specific, not project-specific.
-# .vscode/
 .idea/
-.vscode-insiders/
 *.swp
 *.swo
 
