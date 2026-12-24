@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "A Winc plugin that generates vegan-themed placeholder text (vegan ipsum) and inserts lines, paragraphs, or multiple paragraphs directly in the editor.",
   "scripts": {
+    "build": "bun build plugins/vegan-ipsum/scripts/generate.js --target=node --format=cjs --outfile=plugins/vegan-ipsum/scripts/generate.bundle.js",
     "format": "prettier --write --log-level error .",
     "format:check": "prettier --check --log-level error ."
   },
@@ -29,6 +30,9 @@
     "dummy text",
     "text generator"
   ],
+  "dependencies": {
+    "vegan-ipsum": "^2.0.2"
+  },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
     "@vijayhardaha/dev-config": "^2.6.3",
